@@ -10,7 +10,7 @@
 
 <!-- Sustituye NOMBRE-DEL-REPOSITORIO por el nombre real de tu repositorio, o pega la URL que aparece en Settings > Pages > Visit site. -->
 <p align="center">
-  <a href="https://scorpionmsx.github.io/NOMBRE-DEL-REPOSITORIO/"><strong>🎮 ABRIR EL EDITOR ONLINE</strong></a>
+  <a href="https://scorpionmsx.github.io/OLED-GP2040-CE-Editor/"><strong>🎮 ABRIR EL EDITOR ONLINE</strong></a>
   &nbsp;·&nbsp;
   <a href="https://gp2040-ce.info/web-configurator/"><strong>Documentación oficial</strong></a>
 </p>
