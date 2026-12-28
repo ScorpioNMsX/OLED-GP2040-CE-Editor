@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Editor visual independiente de layouts OLED 128 × 64 para GP2040-CE."><title>OLED GP2040-CE Editor by ScorpioN-MsX</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logos"><a class="scorpion-logo-link" href="https://github.com/ScorpioNMsX" target="_blank" rel="noopener noreferrer" title="GitHub de ScorpioN-MsX"><img class="scorpion-logo" src="assets/scorpion-msx.webp" alt="ScorpioN-MsX" width="2048" height="751"></a><a class="gp-logo-link" href="https://gp2040-ce.info/" target="_blank" rel="noopener noreferrer" title="Web oficial de GP2040-CE"><img class="gp-logo" src="assets/gp2040-ce.png" alt="GP2040-CE" width="342" height="100"></a></div>
+    <div class="brand-title"><h1>OLED GP2040-CE Editor by ScorpioN-MsX</h1><p>Editor independiente · GP2040-CE 0.8.0</p></div>
+  </div>
+  <div class="header-actions"><a class="button config-button" href="http://192.168.7.1/" target="_blank" rel="noopener noreferrer" title="Abre el configurador local del mando (debe estar en modo Web Config)">Web Configurator</a><span class="save-state" id="saveState"><span></span> Guardado local</span><button id="openProject" class="button secondary">Abrir proyecto</button><button id="saveProject" class="button primary">Guardar proyecto</button><input id="projectFile" type="file" accept=".json,application/json" hidden></div>
+</header>
+<main class="app">
+  <aside class="left-panel panel">
+    <div class="panel-title"><span>Diseño</span><span class="tag">128 × 64</span></div>
+    <div class="side-switch" role="group" aria-label="Lado activo"><button id="sideLeft" class="active">Izquierda <span id="countLeft">5</span></button><button id="sideRight">Derecha <span id="countRight">14</span></button></div>
+    <div class="template-entry"><button id="openPresets" class="template-button" aria-haspopup="dialog"><span class="template-symbol" aria-hidden="true">▦</span><span><strong>Layouts base</strong><small>Elegir plantilla visual</small></span><span class="template-chevron" aria-hidden="true">+</span></button></div>
+    <div class="section-title">Añadir elemento</div>
+    <div class="tool-grid">
+      <button data-add="button" class="tool"><span class="tool-icon circle-icon"></span>Botón</button>
+      <button data-add="direction" class="tool"><span class="tool-icon dpad-icon">✚</span>Cruceta</button>
+      <button data-add="lever" class="tool"><span class="tool-icon lever-icon"></span>Palanca</button>
+      <button data-add="shape" class="tool"><span class="tool-icon square-icon"></span>Figura</button>
+      <button data-add="pin" class="tool"><span class="tool-icon text-icon">IO</span>GPIO</button>
+      <button data-add="hall" class="tool"><span class="tool-icon text-icon">HE</span>Hall</button>
+    </div>
+    <div class="section-title layers-heading"><span>Elementos</span><span id="layerCount" class="muted">5 / 24</span></div>
+    <div id="layers" class="layers" aria-label="Elementos del lado activo"></div>
+    <div class="left-footer"><div class="muted smalltext">Los dos lados comparten el mismo OLED. Cada lista admite hasta 24 elementos.</div></div>
+  </aside>
+  <section class="workspace">
+    <div class="workspace-head"><div><div class="workspace-kicker">LIENZO OLED</div><h2>Diseña tu pantalla</h2></div><div class="history"><button class="icon-button" id="undo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer">↶</button><button class="icon-button" id="redo" title="Rehacer (Ctrl+Y)" aria-label="Rehacer">↷</button></div></div>
+    <div class="canvas-card">
+      <div class="canvas-toolbar">
+        <div class="view-tabs" role="group" aria-label="Mostrar en lienzo"><button data-view="both" class="active">Ambos</button><button data-view="left">Izq.</button><button data-view="right">Der.</button></div>
+        <div class="toolbar-right"><button id="toggleGrid" class="toolbar-btn active" title="Mostrar rejilla" aria-pressed="true"><span class="grid-symbol">▦</span> Rejilla</button><button id="toggleLabels" class="toolbar-btn active" aria-pressed="true">Etiquetas</button><button id="toggleStatus" class="toolbar-btn" aria-pressed="false" title="Marcar filas reservadas para el estado">Estado</button></div>
+      </div>
+      <div class="display-wrap">
+        <div class="display-top"><span><i class="led"></i> OLED SIMULADO</span><span id="displayMode">MODO EDICIÓN</span></div>
+        <div class="screen-stage" id="stage">
+          <canvas id="oled" width="128" height="64" aria-label="Representación de 128 por 64 píxeles de los botones"></canvas>
+          <canvas id="overlay" aria-label="Lienzo interactivo para seleccionar, arrastrar y redimensionar elementos" tabindex="0"></canvas>
+        </div>
+        <div class="display-bottom"><span>0, 0 · 127, 63</span><span id="coordinates">X — · Y —</span><span id="scaleLabel">128 × 64 px</span></div>
+      </div>
+      <div class="canvas-footer"><span id="canvasHint">Arrastra un elemento para moverlo. Usa el tirador para cambiar su tamaño.</span><button id="testMode" class="button test-button"><span class="play-icon">▶</span> Probar botones</button></div>
+    </div>
+    <div id="testPanel" class="test-panel panel" hidden>
+      <div class="test-top"><div><strong>Simulador de entradas</strong><p>Usa las flechas del teclado, un mando estándar o activa botones aquí. Las diagonales admiten pulsaciones simultáneas.</p></div><button id="clearTest" class="button small">Soltar todos</button></div>
+      <div id="testKeys" class="test-keys"></div><div id="gamepadState" class="muted smalltext">Sin mando conectado</div>
+    </div>
+    <section class="output-card panel">
+      <div class="output-head"><div><h2>Código para GP2040-CE</h2><p>JSON independiente para cada selector Custom.</p></div><button id="copyBoth" class="button secondary" title="Copiar un proyecto con los dos lados">Copiar ambos</button></div>
+      <div class="output-tabs" role="tablist"><button role="tab" data-jsonside="left" class="active" aria-selected="true"><span class="dot left-dot"></span> Left Layout</button><button role="tab" data-jsonside="right" aria-selected="false"><span class="dot right-dot"></span> Right Layout</button></div>
+      <div class="code-top"><span id="jsonInfo">5 elementos · JSON válido</span><div class="code-actions"><button id="importJson" class="button small secondary">Importar JSON</button><button id="downloadJson" class="button small secondary">Descargar</button><button id="copyJson" class="button small primary">Copiar JSON</button></div></div>
+      <pre id="jsonCode" tabindex="0" aria-label="JSON generado"></pre>
+      <div class="output-foot"><span>Configuración → Display Configuration → Layout Options → Custom</span><a href="https://gp2040-ce.info/web-configurator/custom-display-layouts/" target="_blank" rel="noopener">Documentación oficial</a></div>
+    </section>
+  </section>
+  <aside class="right-panel panel">
+    <div class="panel-title"><span>Propiedades</span><span id="propertySide" class="tag left-tag">Izquierda</span></div>
+    <div id="inspector"></div>
+  </aside>
+</main>
+<footer class="bottomline"><span>GP2040-CE · 0.8.0 · Editor independiente</span><span>Proyecto guardado en este navegador · No modifica tu firmware</span><a class="creator-credit" href="https://github.com/ScorpioNMsX" target="_blank" rel="noopener noreferrer">Creado por <strong>ScorpioN-MsX</strong></a></footer>
+<dialog id="importDialog"><form method="dialog" class="dialog-shell"><div class="dialog-header"><h2>Importar JSON</h2><button value="cancel" class="icon-button" aria-label="Cerrar">×</button></div><p>Pega una lista de elementos compatible con GP2040-CE. Sustituirá el lado seleccionado.</p><label for="importSide">Destino</label><select id="importSide"><option value="left">Left Layout (izquierda)</option><option value="right">Right Layout (derecha)</option></select><textarea id="importText" spellcheck="false" placeholder='[{"type":"GP_ELEMENT_BTN_BUTTON", ...}]' rows="10"></textarea><div id="importError" role="alert" class="error"></div><div class="dialog-actions"><button value="cancel" class="button secondary">Cancelar</button><button id="applyImport" type="button" class="button primary">Aplicar JSON</button></div></form></dialog>
+<dialog id="presetDialog" class="chooser-dialog" aria-labelledby="presetTitle"><div class="dialog-shell"><div class="dialog-header"><h2 id="presetTitle">Elige un layout base</h2><button class="icon-button" data-close="presetDialog" aria-label="Cerrar">×</button></div><p>Selecciona una plantilla para editarla. Sustituye el diseño actual; puedes deshacer el cambio.</p><div id="presetCards" class="preset-cards"></div></div></dialog>
+<dialog id="shapeDialog" class="chooser-dialog" aria-labelledby="shapeTitle"><div class="dialog-shell"><div class="dialog-header"><h2 id="shapeTitle">Añadir elemento</h2><button class="icon-button" data-close="shapeDialog" aria-label="Cerrar">×</button></div><div id="shapeAssignment" class="shape-assignment"></div><p id="shapeHelp">Elige la forma para añadirla al lienzo.</p><div id="shapeCards" class="shape-cards"></div></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
