@@ -7,7 +7,7 @@
     <div class="brand-logos"><a class="scorpion-logo-link" href="https://github.com/ScorpioNMsX" target="_blank" rel="noopener noreferrer" title="GitHub de ScorpioN-MsX"><img class="scorpion-logo" src="assets/scorpion-msx.webp" alt="ScorpioN-MsX" width="2048" height="751"></a><a class="gp-logo-link" href="https://gp2040-ce.info/" target="_blank" rel="noopener noreferrer" title="Web oficial de GP2040-CE"><img class="gp-logo" src="assets/gp2040-ce.png" alt="GP2040-CE" width="342" height="100"></a></div>
     <div class="brand-title"><h1>OLED GP2040-CE Editor by ScorpioN-MsX</h1><p>Editor independiente · GP2040-CE 0.8.0</p></div>
   </div>
-  <div class="header-actions"><a class="button config-button" href="http://192.168.7.1/" target="_blank" rel="noopener noreferrer" title="Abre el configurador local del mando (debe estar en modo Web Config)">Web Configurator</a><span class="save-state" id="saveState"><span></span> Guardado local</span><button id="openProject" class="button secondary">Abrir proyecto</button><button id="saveProject" class="button primary">Guardar proyecto</button><input id="projectFile" type="file" accept=".json,application/json" hidden></div>
+  <div class="header-actions"><label class="language-switch"><span aria-hidden="true">🌐</span><select id="languageSelect" aria-label="Idioma"></select></label><a class="button config-button" href="http://192.168.7.1/" target="_blank" rel="noopener noreferrer" title="Abre el configurador local del mando (debe estar en modo Web Config)">Web Configurator</a><span class="save-state" id="saveState"><span></span> Guardado local</span><button id="openProject" class="button secondary">Abrir proyecto</button><button id="saveProject" class="button primary">Guardar proyecto</button><input id="projectFile" type="file" accept=".json,application/json" hidden></div>
 </header>
 <main class="app">
   <aside class="left-panel panel">
@@ -66,5 +66,6 @@
 <dialog id="presetDialog" class="chooser-dialog" aria-labelledby="presetTitle"><div class="dialog-shell"><div class="dialog-header"><h2 id="presetTitle">Elige un layout base</h2><button class="icon-button" data-close="presetDialog" aria-label="Cerrar">×</button></div><p>Selecciona una plantilla para editarla. Sustituye el diseño actual; puedes deshacer el cambio.</p><div id="presetCards" class="preset-cards"></div></div></dialog>
 <dialog id="shapeDialog" class="chooser-dialog" aria-labelledby="shapeTitle"><div class="dialog-shell"><div class="dialog-header"><h2 id="shapeTitle">Añadir elemento</h2><button class="icon-button" data-close="shapeDialog" aria-label="Cerrar">×</button></div><div id="shapeAssignment" class="shape-assignment"></div><p id="shapeHelp">Elige la forma para añadirla al lienzo.</p><div id="shapeCards" class="shape-cards"></div></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body></html>
